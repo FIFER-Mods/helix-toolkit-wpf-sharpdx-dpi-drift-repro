@@ -1,0 +1,88 @@
+<Window x:Class="HelixViewportDriftRepro.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:hx="http://helix-toolkit.org/wpf/SharpDX"
+        mc:Ignorable="d"
+        Title="Helix Viewport Drift Repro"
+        Width="1280"
+        Height="800"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#111" Padding="8">
+            <DockPanel LastChildFill="True">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                    <Button Padding="10,6" Margin="0,0,8,0" Click="LoadDefault_Click">Load default OBJ</Button>
+                    <Button Padding="10,6" Margin="0,0,8,0" Click="LoadFile_Click">Load OBJ…</Button>
+                    <Button Padding="10,6" Margin="0,0,8,0" Click="ZoomExtents_Click">Zoom extents</Button>
+                    <Separator Width="10" Opacity="0"/>
+                    <CheckBox x:Name="SwapChainCheckBox" Margin="0,0,8,0" VerticalAlignment="Center"
+                              Content="SwapChain" Foreground="#DDD" IsChecked="False" Checked="RenderModeChanged" Unchecked="RenderModeChanged"/>
+                    <CheckBox x:Name="D2DCheckBox" Margin="0,0,8,0" VerticalAlignment="Center"
+                              Content="D2D overlays" Foreground="#DDD" IsChecked="False" Checked="RenderModeChanged" Unchecked="RenderModeChanged"/>
+                    <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Foreground="#BBB"
+                               Text="Ctrl+C copies debug text"/>
+                </StackPanel>
+
+                <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="#7dd3fc"
+                           Text="{Binding CurrentFile, FallbackValue=''}" />
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="380"/>
+            </Grid.ColumnDefinitions>
+
+            <hx:Viewport3DX x:Name="Viewport"
+                            Grid.Column="0"
+                            UseLayoutRounding="True"
+                            SnapsToDevicePixels="True"
+                            ShowFrameRate="False"
+                            EnableD2DRendering="False"
+                            EnableSwapChainRendering="False"
+                            EnableDpiScale="True"
+                            ZoomAroundMouseDownPoint="False"
+                            CameraMode="Inspect"
+                            IsZoomEnabled="True"
+                            Orthographic="True"
+                            EffectsManager="{Binding EffectsManager}"
+                            Camera="{Binding Camera}">
+
+                <!-- Minimal lighting -->
+                <hx:DirectionalLight3D Direction="-1, -1, -1" Color="#A4A4A4" />
+                <hx:DirectionalLight3D Direction="1, -1, -0.1" Color="#686868" />
+                <hx:AmbientLight3D Color="#1D1D1D" />
+
+                <hx:Element3DPresenter Content="{Binding GroupModel}" />
+            </hx:Viewport3DX>
+
+            <Border Grid.Column="1" Background="#0b0b0b" BorderBrush="#222" BorderThickness="1">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Padding="8" Foreground="#fff" FontWeight="SemiBold"
+                               Text="Debug (Ctrl+C to copy)" />
+                    <TextBox Margin="8"
+                             FontFamily="Consolas"
+                             FontSize="11"
+                             Foreground="#ddd"
+                             Background="#000"
+                             BorderBrush="#333"
+                             Text="{Binding DebugText, Mode=OneWay}"
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             HorizontalScrollBarVisibility="Auto" />
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
+
+
