@@ -9,9 +9,9 @@ using System.Windows.Media;
 using System.Windows.Media.Media3D;
 using System.Windows.Threading;
 
-using HelixToolkit.SharpDX;
-using HelixToolkit.SharpDX.Assimp;
-using HelixToolkit.SharpDX.Model.Scene;
+using HelixToolkit.SharpDX.Core;
+using HelixToolkit.SharpDX.Core.Assimp;
+using HelixToolkit.SharpDX.Core.Model.Scene;
 using HelixToolkit.Wpf.SharpDX;
 
 using Microsoft.Win32;
